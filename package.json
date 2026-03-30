@@ -1,0 +1,46 @@
+{
+  "name": "hammock-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:finder && npm run test:outbound && npm run test:taxonomy && npm run test:seo",
+    "test:finder": "vitest run tests/finder",
+    "test:finder:watch": "vitest tests/finder",
+    "test:seo": "vitest run tests/seo",
+    "test:taxonomy": "vitest run tests/taxonomy",
+    "test:outbound": "vitest run tests/outbound",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "postinstall": "prisma generate",
+    "import:products": "tsx src/scripts/import-products-csv.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.6.0",
+    "@prisma/client": "^7.6.0",
+    "caniuse-lite": "^1.0.30001579",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.6.1",
+    "next": "^14.2.33",
+    "pg": "^8.20.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "prisma": "^7.6.0",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.2"
+  }
+}
